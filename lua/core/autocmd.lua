@@ -18,7 +18,7 @@ vim.cmd([[autocmd BufEnter * set fo-=c fo-=r fo-=o]])
 
 vim.api.nvim_create_autocmd('TextYankPost', {
 	pattern = "*",
-  desc = 'Highlight when yanking (copy) text',
+  desc = 'Highlight when yanking text',
   group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
   callback = function()
     vim.highlight.on_yank({
@@ -68,24 +68,42 @@ vim.treesitter.language.register('bash', 'conf')
 
 
 -- disable treesitter for large files
-local MAX_LINES = 5000
+-- local MAX_LINES = 5000
 
 -- Start treesitter. 
-vim.api.nvim_create_autocmd('FileType', {
+vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev)
-		-- checking the file size
-		if vim.api.nvim_buf_line_count(ev.buf) > MAX_LINES then
-			-- возврат подсветки на regex
-			vim.treesitter.stop(ev.buf)
-			vim.bo[ev.buf].syntax = "on"
-			return
-		end
-
-		-- не дергать start() повторно
-    if not vim.treesitter.highlighter.active[ev.buf] then
-			-- vim.bo[ev.buf].syntax = "off"
-      pcall(vim.treesitter.start, ev.buf)
+    -- проверка размера
+    local big = vim.api.nvim_buf_line_count(ev.buf) > 4000
+    if not big then
+      local name = vim.api.nvim_buf_get_name(ev.buf)
+      if name ~= "" then
+        big = vim.fn.getfsize(vim.fs.normalize(name)) > 1024 * 1024
+      end
     end
+
+    if big then
+      vim.treesitter.stop(ev.buf)
+      -- включить встроенную regex-подсветку для этого ft
+      vim.bo[ev.buf].syntax = vim.bo[ev.buf].filetype
+      return
+    end
+
+    pcall(vim.treesitter.start, ev.buf)
   end,
 })
 
+
+-- Функция, которая устанавливает заголовок в имя текущей директории
+local function set_terminal_title()
+  -- vim.fn.getcwd() возвращает текущий рабочий каталог (cwd)
+  -- :t в fnamemodify берёт только "хвост" (имя самой папки)
+  -- local folder_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
+	local folder_name = "Nvim " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
+  vim.opt.titlestring = folder_name
+end
+
+vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
+  callback = set_terminal_title,
+  desc = "Set terminal title to cwd with $HOME stripped",
+})

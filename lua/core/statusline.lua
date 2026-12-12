@@ -77,7 +77,7 @@ vim.opt.statusline = table.concat({
   "%#HL_file# %-.50f%* ",
   "%#HL_modi#%-M%*",
   "%=",
-  "%#HL_line# %{v:lua.MyLspStatus()} %*", -- <-- LSP-индикатор
+  "%#HL_lines# %{v:lua.MyLspStatus()} %*", -- <-- LSP-индикатор
   "%#HL_buff#%n%*",
   "%#HL_line# %v:%p%%/%*",
   "%#HL_lines#%L%*"}, "")

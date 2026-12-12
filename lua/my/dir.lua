@@ -73,18 +73,19 @@ vim.api.nvim_set_decoration_provider(ns, {
 })
 
 -- получить путь файла в текущем буфере
-local function getCurrPath()
+-- local function getCurrPath()
+-- 	local file_path = vim.api.nvim_buf_get_name(0)
+-- 	return file_path and vim.fs.dirname(file_path)
+-- end
+
+-- открытие dir.lua из редактора
+vim.keymap.set("n", "<leader><leader>", function()
 	-- Получаем полный путь к файлу в текущем буфере
 	local file_path = vim.api.nvim_buf_get_name(0)
 	-- Получаем директорию файла
-	return file_path and vim.fs.dirname(file_path)
-	-- Выводим результат
-	-- print("Директория файла:", dir_path)
-end
+	local dir_path = file_path and vim.fs.dirname(file_path)
 
--- открытие dir.lua из редактора
-vim.keymap.set("n", "<leader>kf", function()
 	-- vim.cmd("edit " .. getCurrPath())
-	vim.api.nvim_cmd({ cmd = 'edit', args = { getCurrPath() } }, {})
+	vim.api.nvim_cmd({ cmd = 'edit', args = { dir_path } }, {})
 end, { noremap = true, silent = true })
 

@@ -23,6 +23,8 @@ vim.opt.updatetime = 20000
 vim.opt.timeoutlen = 1600
 vim.opt.undolevels = 200
 vim.opt.history = 300
+vim.opt.swapfile = false
+vim.opt.undofile = true
 
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
@@ -47,9 +49,18 @@ vim.opt.showmode = false
 vim.opt.shortmess:append("sIc")
 vim.opt.synmaxcol = 500
 
+vim.opt.grepprg = 'rg --vimgrep --no-messages --smart-case'
+-- заголовок терминала по умолчанию
+-- alacritty -T "Nvim My" -e /opt/nvim/bin/nvim
+vim.opt.title = true
+-- vim.opt.titlestring = "Nvim My"
+
+-- подсветка для config-mini
+-- vim.opt.syntax = "ON"
+-- vim.opt_global.syntax = "ON"
 -- настройки для treesister
-vim.opt.syntax = "OFF"  -- ВСЕ ЗАГЛАВНЫЕ (иногда важно)
-vim.opt_global.syntax = "OFF"
+-- vim.opt.syntax = "OFF"  -- ВСЕ ЗАГЛАВНЫЕ (иногда важно)
+-- vim.opt_global.syntax = "OFF"
 vim.cmd("syntax off")   -- Дублируем командой на всякий случай
 
-
+-- set_terminal_title()

@@ -1,7 +1,7 @@
 {
   "plugins": {
     "diffview-plus.nvim": {
-      "rev": "3aba39f4d1704cc7aa26af487ab5579b5c614437",
+      "rev": "fc4438ab0be5a9c0f7d7e739be065a6ba73e0d39",
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim.git",
       "version": "'main'"
     },
@@ -11,7 +11,7 @@
       "version": "'master'"
     },
     "malpha.nvim": {
-      "rev": "da01a3bbfeaba4f182d17c34cb589d4c64278a11",
+      "rev": "c30472f7186d76eac86c9d42d36b90126b8c7528",
       "src": "https://github.com/tkachenkosi/malpha.nvim.git",
       "version": "'master'"
     },
@@ -21,12 +21,12 @@
       "version": "'main'"
     },
     "mautopairs.nvim": {
-      "rev": "3b1dc7b6e3939e4876054310aa3058d664f20f8e",
+      "rev": "1c7bc3a804ea108766a0204472fbecd7d9fa7d79",
       "src": "https://github.com/tkachenkosi/mautopairs.nvim.git",
       "version": "'master'"
     },
     "mbuffers.nvim": {
-      "rev": "bba744a1dfbc863b9d0deefb39cec9714670c7fd",
+      "rev": "552cdc83ec7400abfcb479f7a2321fab35396dec",
       "src": "https://github.com/tkachenkosi/mbuffers.nvim.git",
       "version": "'master'"
     },
@@ -36,7 +36,7 @@
       "version": "'master'"
     },
     "nvim-treesitter": {
-      "rev": "a2f694478be07f89c2d03cc17858a8745a400c4b",
+      "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     }

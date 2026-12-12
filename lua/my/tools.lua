@@ -114,16 +114,14 @@ end
 vim.keymap.set("n", "<leader>gk", keymap_list, opts)
 
 
-
+-- сменить директорию на путь из текущего буфера
 local function getCurrPath()
 	-- Получаем полный путь к файлу в текущем буфере
 	local file_path = vim.api.nvim_buf_get_name(0)
 
 	-- Получаем директорию файла
 	local dir_path = file_path and vim.fs.dirname(file_path)
-
-	-- Выводим результат
-	print("Директория файла:", dir_path)
+	vim.cmd("cd " .. dir_path)
 end
 
 -- временно для проверки работы getCurrPath

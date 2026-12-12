@@ -2,7 +2,12 @@ local opts = { noremap = true, silent = true }
 
 -- Buffers
 vim.keymap.set("n", "<leader>q", "<cmd>qa<CR>", opts)
-vim.keymap.set("n", "<leader>s", function() vim.cmd("mks! .session"); print("Save Ok. "..vim.fn.getcwd()); end)		-- сохранить сессию
+
+vim.keymap.set("n", "<leader>s", function()
+	vim.cmd("mks! .session")
+  vim.notify("Save sessioon Ok. " .. vim.fn.getcwd() , vim.log.levels.INFO)
+end, { noremap = true, silent = true, desc = "Сохранить сессию" })
+
 vim.keymap.set('n', '<F2>', '<cmd>w<CR>', opts)
 vim.keymap.set('i', '<F2>', '<Esc><cmd>w<CR>', opts)
 -- vim.keymap.set("i", "jj", "<Esc>")
@@ -15,7 +20,7 @@ vim.api.nvim_set_keymap('i', '<F3>', "<Esc>gcca", {})
 vim.api.nvim_set_keymap('x', '<F3>', 'gc',    { desc = 'Toggle comment on selection' })
 
 -- выделяем и копируем слово (F4 может не нужно это только выделение)
-vim.api.nvim_set_keymap('n', '<F5>', 'viwy', {})
+vim.api.nvim_set_keymap('n', '<F5>', 'viwy', opts)
 -- vim.keymap.set('i', '<F5>', '<Esc>viwy', {})
 
 -- копирует и всавляем из системного буфера (пока только вставляет, эта поперация нужна чаще)
@@ -24,8 +29,8 @@ vim.api.nvim_set_keymap('i', '<F6>', '<Esc>"+pa', opts)
 vim.api.nvim_set_keymap('v', '<F6>', '"+y', opts)     -- копирует выделенный фрагмент в системный буфер в режиме выделения
 
 -- выделяет и тутже заменяет слово
-vim.api.nvim_set_keymap('n', '<F8>', 'viw"0p', {})
-vim.api.nvim_set_keymap('i', '<F8>', '<Esc>viwp', {})
+vim.api.nvim_set_keymap('n', '<F8>', 'viw"0p', opts)
+vim.api.nvim_set_keymap('i', '<F8>', '<Esc>viwp', opts)
 
 -- быстрый поиск (выделение) текста. Так же есть команада * - движение по n вперед, # - назад
 vim.keymap.set('n', '<F7>', '*', opts)
@@ -60,7 +65,9 @@ vim.keymap.set('i', '<A-p>', [[<Esc>"tpa]], opts)
 vim.keymap.set('n', '<leader>/', '<cmd>noh<CR>', opts)
 
 -- открыть окно со списоком буферов
-vim.keymap.set({'n', 'i'}, '<F12>', function() require('mbuffers').start(); end, opts)
+vim.keymap.set({'n', 'i'}, '<F12>', function()
+	require('mbuffers').start()
+end, opts)
 
 -- переключиться на предыдущий буфер
 vim.keymap.set('n', '<F10>', '<c-6>', opts)

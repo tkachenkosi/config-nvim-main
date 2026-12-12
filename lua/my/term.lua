@@ -1,9 +1,8 @@
-local win = nil
-local buf = nil
+local win, buf = nil, nil
 
 local function toggle_term()
   -- 1. Если окно уже видимо — свернуть и выйти
-  if win and vim.api.nvim_win_is_valid(win) then
+  if win and vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_buf(win) == buf then
     vim.api.nvim_win_hide(win)
     win = nil
     return
@@ -28,9 +27,11 @@ local function toggle_term()
     vim.cmd("below split")
     win = vim.api.nvim_get_current_win()
     vim.api.nvim_win_set_buf(win, buf)
-    vim.cmd("startinsert")
+    -- vim.cmd("startinsert")
+		vim.cmd.startinsert()
   end
 end
 
 vim.keymap.set("n", "<C-t>", toggle_term, { desc = "Toggle terminal" })
 vim.keymap.set("t", "<C-t>", toggle_term, { desc = "Toggle terminal" })
+
