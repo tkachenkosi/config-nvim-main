@@ -2,31 +2,20 @@
 vim.cmd([[autocmd BufEnter * set fo-=c fo-=r fo-=o]])
 
 -- кратковременно подсвечивает скопированную строку или блок
--- local YankHighlightGrp = vim.api.nvim_create_augroup('YankHighlightGrp', {})
-
--- vim.api.nvim_create_autocmd('TextYankPost', {
--- 	group  = vim.api.nvim_create_augroup('YankHighlightGrp', {}),
---   pattern = '*',
---   callback = function()
---     vim.highlight.on_yank({
---       higroup = 'IncSearch',
---       timeout = 30,
---     })
---   end,
--- })
-
+-- -vim.hl.on_yank is deprecated. Run ":checkhealth" vim.deprecated for 
+-- :checkhealth nvim-treesitter
+-- :checkhealth vim.treesitter- local YankHighlightGrp = vim.api.nvim_create_augroup('YankHighlightGrp', {})
 
 vim.api.nvim_create_autocmd('TextYankPost', {
-	pattern = "*",
+  pattern = "*",
   desc = 'Highlight when yanking text',
   group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
   callback = function()
-    vim.highlight.on_yank({
+    vim.hl.hl_op({
       timeout = 50,
-		})
+    })
   end,
 })
-
 
 -- форматирование файлов go css js на запись
 -- pattern = {'*.go', '*.css', '*.js', '*.ts', '*.svelte'},
