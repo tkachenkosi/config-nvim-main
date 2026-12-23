@@ -84,15 +84,21 @@ vim.api.nvim_create_autocmd("FileType", {
 
 
 -- Функция, которая устанавливает заголовок в имя текущей директории
-local function set_terminal_title()
+-- local function set_terminal_title()
   -- vim.fn.getcwd() возвращает текущий рабочий каталог (cwd)
   -- :t в fnamemodify берёт только "хвост" (имя самой папки)
   -- local folder_name = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
-	local folder_name = "Nvim " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
-  vim.opt.titlestring = folder_name
-end
+
+	-- local folder_name = "Nvim " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
+	-- local folder_name = "Nvim " .. " * " .. vim.uv.os_gethostname() .. " * " .. vim.fn.fnamemodify(vim.uv.cwd(), ":~")
+
+	-- local folder_name = "Nvim " .. " * " .. vim.uv.os_gethostname() .. " * " .. vim.uv.cwd()
+  -- vim.opt.titlestring = folder_name
+-- end
 
 vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
-  callback = set_terminal_title,
-  desc = "Set terminal title to cwd with $HOME stripped",
+  callback = function()
+		vim.opt.titlestring = "Nvim  * " .. vim.uv.os_gethostname() .. " * " .. vim.uv.cwd()
+	end,
+  desc = "Set terminal title",
 })
