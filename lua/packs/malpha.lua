@@ -10,10 +10,11 @@ require("malpha").setup({
 	count_recent = 25,
 	add_filter = true,
 	update_pinned_mode = true,
-	-- pinned = {
+	pinned = {
+		{"4", "/home/sa/.config/nvim/.helpkeys.md"},
 	-- 	{"4", "/home/sa/.config/alacritty/alacritty.toml"},
 	-- 	{"5", "/home/sa/.config/markpath/markpath.txt"},
-	-- }
+	}
 })
 
 
